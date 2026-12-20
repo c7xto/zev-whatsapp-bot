@@ -164,7 +164,7 @@ async function download(sock, m, url) {
 
 module.exports = {
   name: 'insta',
-  command: ['i', 'ig'],
+  command: ['i', 'insta'],
   category: 'downloader',
   desc: 'Download Instagram posts, reels and stories (auto-detects links)',
   usage: '.i <instagram url>  |  reply to a link with .i  |  .i auto on/off',
