@@ -78,11 +78,6 @@ const MERGE = {
 
 const ORDER = ['DOWNLOAD', 'STICKER & CONVERT', 'GROUP', 'TOOLS', 'SETTINGS', 'OWNER'];
 
-const CATEGORY_ICONS = {
-  DOWNLOAD: '📥', 'STICKER & CONVERT': '🎨', GROUP: '👥', TOOLS: '🛠️', SETTINGS: '⚙️', OWNER: '👑',
-  FUN: '🎉', SEARCH: '🔎', AI: '🤖', SYSTEM: '⚙️',
-};
-
 module.exports = {
   command: ["menu", "help"],
   category: "misc",
@@ -110,24 +105,27 @@ module.exports = {
         return sock.sendMessage(m.chat, { text: info }, { quoted: m });
       }
 
-      // ── Header: boxed info card ───────────────────────────────────
-      let text = `╭━━━〔 ${mono(botName)} 〕━━━╮\n`;
-      const now     = moment().tz(process.env.TZ || "Asia/Kolkata");
+      // ── Header ────────────────────────────────────────────────────
+      const now     = moment().tz("Asia/Kolkata");
       const mode    = (process.env.MODE || "public").toLowerCase();
       const usedMB  = Math.round(process.memoryUsage().rss / 1024 / 1024);
       const totalGB = (os.totalmem() / 1024 / 1024 / 1024).toFixed(0);
-      text += `┃ Owner    ›  ${settings.owner}\n`;
-      text += `┃ User     ›  ${userName}\n`;
-      text += `┃ Prefix   ›  ${prefix}\n`;
-      text += `┃ Mode     ›  ${mode}\n`;
-      text += `┃ Date     ›  ${now.format("DD/MM/YYYY")}\n`;
-      text += `┃ Time     ›  ${now.format("hh:mm:ss A")}\n`;
-      text += `┃ Uptime   ›  ${uptime}\n`;
-      text += `┃ RAM      ›  ${usedMB} MB / ${totalGB} GB\n`;
-      text += `┃ Platform ›  ${os.platform() === "linux" ? "Linux" : os.platform()}\n`;
-      text += `┃ Version  ›  ${botVersion()}\n`;
-      text += `┃ Cmds     ›  ${totalCmds}\n`;
-      text += `╰━━━━━━━━━━━━━━━━━╯\n\n`;
+
+      let text = `■━━━━━━━━━━━━━━━━━■\n`;
+      text += `      \`${mono(botName)}\`\n`;
+      text += `■━━━━━━━━━━━━━━━━━■\n\n`;
+      text += `*■ Owner    : ${settings.owner}*\n`;
+      text += `*■ User     : ${userName}*\n`;
+      text += `*■ Prefix   : ${prefix}*\n`;
+      text += `*■ Mode     : ${mode}*\n`;
+      text += `*■ Date     : ${now.format("DD/MM/YYYY")}*\n`;
+      text += `*■ Time     : ${now.format("hh:mm:ss A")}*\n`;
+      text += `*■ Uptime   : ${uptime}*\n`;
+      text += `*■ RAM      : ${usedMB} MB / ${totalGB} GB*\n`;
+      text += `*■ Platform : ${os.platform() === "linux" ? "Linux" : os.platform()}*\n`;
+      text += `*■ Version  : ${botVersion()}*\n`;
+      text += `*■ Cmds     : ${totalCmds}*\n`;
+      text += `■━━━━━━━━━━━━━━━━━■\n\n`;
 
       // owner-only sections stay out of everyone else's menu
       const hidden = context.isOwner ? [] : ["OWNER", "SETTINGS"];
@@ -135,9 +133,9 @@ module.exports = {
         .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99) || a.localeCompare(b));
       for (const cat of cats) {
         const cmds = [...new Set(CACHED_MENU[cat].flatMap(p => p.cmds))].sort();
-        // one tag per section, one command per line
-        text += `⟦ ${cat} ⟧\n`;
-        text += cmds.map(c => `  ⌲ ${prefix}${c}`).join("\n") + `\n\n`;
+        // section title in monospace, one command per line with ■
+        text += `\`${cat}\`\n`;
+        text += cmds.map(c => `■ ${prefix}${c}`).join("\n") + `\n\n`;
       }
       text += `_Type ${prefix}help song to see how a command works._\n`;
       text += `_Paste any Instagram, YouTube, TikTok, Facebook, X or Pinterest link and I'll download it._`;
